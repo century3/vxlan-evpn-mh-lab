@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">Host1 → Host2：本地桥接与 VXLAN 封装对照</title>
+  <desc id="desc">已知单播经 Leaf2 可直接转发，经 Leaf1 时跨越 Spine，通过 VNI 10 到达 Leaf2。图示为 IPv4 ICMP 的封装示意。</desc>
+  <style>
+    text { font: 22px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #17334e }
+    .title { font-size: 32px; font-weight: bold }
+    .head { fill: white; font-size: 25px; font-weight: bold }
+    .route { font-size: 21px; font-weight: bold }
+    .note { font-size: 19px; fill: #49647c }
+    .label { font-weight: bold; fill: #145eaa }
+    .inner { font-weight: bold; fill: #076b61 }
+  </style>
+  <rect width="1440" height="820" fill="#f4f8fc"/>
+  <text x="720" y="52" class="title">Host1 → Host2　｜　已知单播的两条可能路径</text>
+  <rect x="32" y="86" width="668" height="638" rx="16" fill="white" stroke="#bfd0df"/>
+  <rect x="740" y="86" width="668" height="638" rx="16" fill="white" stroke="#bfd0df"/>
+  <rect x="32" y="86" width="668" height="66" rx="14" fill="#076b61"/>
+  <rect x="740" y="86" width="668" height="66" rx="14" fill="#143858"/>
+  <text x="366" y="128" class="head">A · 本地桥接　Host1 选中 eth2</text>
+  <text x="1074" y="128" class="head">B · 跨 VTEP　Host1 选中 eth1</text>
+  <text x="366" y="194" class="route">Host1 → Leaf2（eth2 → eth3）→ Host2</text>
+  <text x="1074" y="194" class="route">Host1 → Leaf1 → Spine → Leaf2 → Host2</text>
+  <text x="366" y="239" class="note">观察点：Leaf2 eth3，发往 Host2</text>
+  <text x="1074" y="239" class="note">观察点：Leaf1 eth1，发往 Spine</text>
+  <rect x="56" y="264" width="620" height="240" rx="12" fill="#f4f8fc"/>
+  <text x="366" y="353" class="inner">不经过 Spine，不加 VXLAN 头</text>
+  <text x="366" y="399">Leaf2 在 VLAN 10 查到本地目的 MAC</text>
+  <text x="366" y="442" class="note">Non-DF 也能转发已知单播</text>
+  <rect x="764" y="264" width="620" height="240" rx="12" fill="#e1efff"/>
+  <path stroke="#bfd0df" d="M764 324H1384 M764 384H1384 M764 444H1384"/>
+  <text x="1074" y="302" class="label">外层 Ethernet · 14 B　Leaf1 → Spine</text>
+  <text x="1074" y="362" class="label">外层 IPv4 · 20 B　1.1.1.1 → 2.2.2.2</text>
+  <text x="1074" y="422" class="label">UDP · 8 B　哈希源端口 → 4789</text>
+  <text x="1074" y="482" class="label">VXLAN · 8 B　L2 VNI 10</text>
+  <rect x="56" y="516" width="620" height="186" rx="12" fill="#daf4ed"/>
+  <rect x="764" y="516" width="620" height="186" rx="12" fill="#daf4ed"/>
+  <path stroke="#a2dacf" d="M56 578H676 M56 640H676 M764 578H1384 M764 640H1384"/>
+  <text x="366" y="555" class="inner">Ethernet · Host1 MAC → Host2 MAC · VLAN 10</text>
+  <text x="1074" y="555" class="inner">内层 Ethernet · Host1 MAC → Host2 MAC · 无标签</text>
+  <text x="366" y="617">IPv4 · 192.168.1.1 → 192.168.1.2</text>
+  <text x="1074" y="617">内层 IPv4 · 192.168.1.1 → 192.168.1.2</text>
+  <text x="366" y="679">ICMP Echo Request + 数据</text>
+  <text x="1074" y="679">ICMP Echo Request + 数据</text>
+  <text x="720" y="778" class="note">封装示意 · 蓝色为新增的 50 字节外层封装（不含 FCS），绿色为业务帧。Leaf2 解封装后在 eth3 上发出带 VLAN 10 标签的帧。</text>
+</svg>

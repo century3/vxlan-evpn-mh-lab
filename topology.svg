@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 1600 1280" role="img" aria-labelledby="title desc">
+  <title id="title">VXLAN EVPN Multihoming · 双活多归属实验</title>
+  <desc id="desc">Spine 通过 iBGP 反射两台 Leaf 的 EVPN 路由。两台 Leaf 的 VTEP 独立，bond0 使用相同 ESI 双活接入 Host1。Host2 单归 Leaf2。两台主机属于同一 VLAN 10。</desc>
+  <style>
+    text { font: 20px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #17334e }
+    .title { font-size: 34px; font-weight: bold; text-anchor: start }
+    .name { font-size: 25px; font-weight: bold }
+    .ip { font: 21px Consolas, "Liberation Mono", monospace }
+    .note { font-size: 18px; fill: #49647c }
+    .white { fill: white }
+    .blue { fill: #145eaa; font-weight: bold }
+    .green { fill: #076b61; font-weight: bold }
+    .orange { fill: #a2400b; font-weight: bold }
+    .box { fill: white; stroke: #bfd0df; stroke-width: 2 }
+    .link { fill: none; stroke-width: 5 }
+  </style>
+  <rect width="1600" height="1280" fill="#f4f8fc"/>
+  <text x="40" y="55" class="title">VXLAN EVPN Multihoming · 双活多归属</text>
+  <text x="920" y="51" class="blue">━　iBGP 直连</text>
+  <text x="1190" y="51" class="orange">━　双归 · All-Active</text>
+  <text x="1450" y="51" class="green">━　单归接入</text>
+
+  <rect x="40" y="86" width="1520" height="120" rx="16" fill="#143858"/>
+  <text x="800" y="126" class="name white">SPINE　｜　AS 65000　｜　iBGP 路由反射器（RR）　｜　Router ID 10.0.1.2</text>
+  <path d="M65 147H1535" stroke="#486983"/>
+  <text x="410" y="184" class="ip white">eth1   10.0.1.2/30</text>
+  <text x="1190" y="184" class="ip white">eth2   10.0.2.2/30</text>
+  <path class="link" stroke="#2478c1" d="M410 206V316 M1190 206V316"/>
+  <rect x="218" y="224" width="384" height="74" rx="18" fill="#deedff"/>
+  <rect x="998" y="224" width="384" height="74" rx="18" fill="#deedff"/>
+  <text x="410" y="253" class="blue">iBGP · IPv4 Unicast + EVPN</text>
+  <text x="1190" y="253" class="blue">iBGP · IPv4 Unicast + EVPN</text>
+  <text x="410" y="282" class="note">↑ 通告　↓ RR 反射 · Type 1 / 2 / 3 / 4</text>
+  <text x="1190" y="282" class="note">↑ 通告　↓ RR 反射 · Type 1 / 2 / 3 / 4</text>
+  <text x="800" y="253" class="note">VXLAN · UDP 4789</text>
+  <text x="800" y="282" class="note">纯二层 · 无 IRB 网关</text>
+
+  <rect x="40" y="316" width="740" height="226" rx="14" class="box"/>
+  <rect x="820" y="316" width="740" height="226" rx="14" class="box"/>
+  <text x="410" y="350" class="ip blue">eth1   10.0.1.1/30</text>
+  <text x="1190" y="350" class="ip blue">eth1   10.0.2.1/30</text>
+  <path d="M41 367H779 M821 367H1559 M41 489H779 M821 489H1559 M1190 489V542" stroke="#dae5ee" stroke-width="2"/>
+  <text x="410" y="402" class="name">Leaf1 · AS 65000 · RR Client</text>
+  <text x="1190" y="402" class="name">Leaf2 · AS 65000 · RR Client</text>
+  <text x="410" y="436" class="ip">lo  1.1.1.1/32 · VTEP / Router ID</text>
+  <text x="1190" y="436" class="ip">lo  2.2.2.2/32 · VTEP / Router ID</text>
+  <text x="410" y="471">br0 · VLAN 10 ↔ vxlan10 · L2 VNI 10</text>
+  <text x="1190" y="471">br0 · VLAN 10 ↔ vxlan10 · L2 VNI 10</text>
+  <text x="410" y="523" class="orange">bond0 · eth2 · ES-ID 1</text>
+  <text x="1000" y="523" class="orange">bond0 · eth2 · ES-ID 1</text>
+  <text x="1380" y="523" class="green">eth3 · 单归</text>
+
+  <path class="link" stroke="#da7027" d="M410 542V708 M1000 542V708"/>
+  <path class="link" stroke="#0e9484" d="M1380 542V708"/>
+  <rect x="450" y="558" width="510" height="134" rx="16" fill="#fff2e2" stroke="#e7a869"/>
+  <text x="705" y="590" class="orange">同一以太网段（ES）· 两端 ESI 相同</text>
+  <text x="705" y="621" class="ip">es-id 1</text>
+  <text x="705" y="651" class="ip">es-sys-mac 44:38:39:ff:00:01</text>
+  <text x="705" y="679" class="note">两台独立 VTEP · 无共享 VTEP IP · 无 Peer Link</text>
+  <rect x="94" y="600" width="260" height="48" rx="24" fill="#fff2e2"/>
+  <text x="224" y="632" class="orange">双归链路 · VLAN 10</text>
+  <rect x="1260" y="601" width="240" height="48" rx="24" fill="#daf4ed"/>
+  <text x="1380" y="633" class="green">802.1Q · VLAN 10</text>
+
+  <rect x="40" y="708" width="1130" height="140" rx="14" class="box"/>
+  <rect x="1200" y="708" width="360" height="140" rx="14" class="box"/>
+  <text x="410" y="741" class="orange">eth1</text>
+  <text x="1000" y="741" class="orange">eth2</text>
+  <text x="705" y="742" class="name">Host1 · 双归</text>
+  <text x="705" y="781" class="orange">bond0（eth1 + eth2）· 802.3ad · LACP Fast</text>
+  <text x="705" y="820" class="ip">bond0.10   192.168.1.1/24</text>
+  <text x="1380" y="741" class="green">eth1</text>
+  <text x="1380" y="781" class="name">Host2 · 单归</text>
+  <text x="1380" y="820" class="ip">eth1.10   192.168.1.2/24</text>
+
+  <rect x="40" y="868" width="1520" height="86" rx="14" fill="#e4edf6"/>
+  <text x="800" y="901">eth0 管理 IP（本次部署，非业务地址）　｜　Spine 172.20.20.4/24　　Leaf1 172.20.20.3/24　　Leaf2 172.20.20.2/24</text>
+  <text x="800" y="934">Host1 172.20.20.6/24　　Host2 172.20.20.5/24</text>
+
+  <rect x="40" y="974" width="1520" height="280" rx="14" class="box"/>
+  <text x="800" y="1011" class="name">EVPN Route Type 1–5　｜　Leaf1 ⇄ Spine（RR）⇄ Leaf2</text>
+  <path d="M65 1028H1535 M65 1072H1535 M65 1116H1535 M65 1160H1535 M65 1204H1535" stroke="#dae5ee"/>
+  <text x="135" y="1057" class="orange">Type 1</text>
+  <text x="415" y="1057" class="orange">Ethernet A-D（EAD）</text>
+  <text x="1030" y="1057">按 ES 和 EVI 通告可达性，支持多路径转发与故障时批量撤销</text>
+  <text x="135" y="1101" class="blue">Type 2</text>
+  <text x="415" y="1101" class="blue">MAC/IP Advertisement</text>
+  <text x="1030" y="1101">通告主机 MAC（可携带 IP）· Host1 使用非零 ESI，Host2 的 ESI 为零</text>
+  <text x="135" y="1145" class="blue">Type 3</text>
+  <text x="415" y="1145" class="blue">Inclusive Multicast（IMET）</text>
+  <text x="1030" y="1145">VNI 10 · 两台 VTEP 通过 IMET 建立广播、未知单播和组播（BUM）复制列表</text>
+  <text x="135" y="1189" class="orange">Type 4</text>
+  <text x="415" y="1189" class="orange">Ethernet Segment（ES）</text>
+  <text x="1030" y="1189">发现同一 ES 的 Leaf，选举 DF，避免向 Host1 重复转发来自 VXLAN 的 BUM 流量</text>
+  <text x="135" y="1233" class="note">Type 5</text>
+  <text x="415" y="1233" class="note">IP Prefix</text>
+  <text x="1030" y="1233" class="note">未启用 · 不发布 EVPN IP 前缀；VTEP 的 /32 路由通过 IPv4 Unicast 通告</text>
+</svg>
