@@ -2,7 +2,11 @@
 
 使用 Containerlab、FRR 8.5.4 和 Linux bonding 搭建七节点 VXLAN 二层实验。Leaf1/2 双归接入 Host1，Leaf3 是独立远端 VTEP。通过 [验证脚本](verify-mh.ps1) 观察 **Aliasing 与 Mass Withdrawal**。本实验不使用 MLAG Peer Link，也没有共享的 Anycast VTEP 地址。
 
-![EVPN 双活多归属拓扑：独立 VTEP、共享 ESI、接口地址与 EVPN 路由类型](topology.svg)
+## 七节点实验拓扑（含 Leaf3 和 Host3）
+
+[![七节点 EVPN 双活拓扑：Leaf1/2 双归 Host1，Leaf3 接入 Host3](https://raw.githubusercontent.com/century3/vxlan-evpn-mh-lab/main/topology.svg?v=7nodes)](topology.svg)
+
+[打开 SVG 原图](topology.svg) · 图中最右侧是 Leaf3（3.3.3.3）和 Host3（192.168.1.3），用于验证 Aliasing 与 Mass Withdrawal。
 
 - **host1**：`bond0` 802.3ad（LACP），同时接 leaf1/leaf2。两台 Leaf 的 Linux bond 都以 `44:38:39:ff:00:01` 为 `ad_actor_system`；仅配置 FRR 的 ESI 不会统一 LACP 系统 MAC。
 - **leaf1/leaf2 `bond0`（slave=eth2）**：同一 ESI（`es-id 1` + `es-sys-mac 44:38:39:ff:00:01`）。FRR 的 ESI 只能配在 bond 上，不能配在普通以太网口。
