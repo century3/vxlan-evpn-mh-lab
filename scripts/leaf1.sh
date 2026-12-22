@@ -64,6 +64,7 @@ ip link add vxlan10 type vxlan id 10 local 1.1.1.1 dstport 4789 nolearning 2>/de
 ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
 ip link set br0 up
 ip link set vxlan10 master br0
+bridge link set dev vxlan10 learning off
 ip link set bond0 master br0
 ip link set vxlan10 up
 bridge vlan add vid 10 dev bond0

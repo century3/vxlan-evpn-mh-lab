@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 1600 1280" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="2120" height="1280" viewBox="0 0 2120 1280" role="img" aria-labelledby="title desc">
   <title id="title">VXLAN EVPN Multihoming · 双活多归属实验</title>
-  <desc id="desc">Spine 通过 iBGP 反射两台 Leaf 的 EVPN 路由。两台 Leaf 的 VTEP 独立，bond0 使用相同 ESI 双活接入 Host1。Host2 单归 Leaf2。两台主机属于同一 VLAN 10。</desc>
+  <desc id="desc">Spine 反射三台 Leaf 的 EVPN 路由。Leaf1 和 Leaf2 双归接入 Host1。Host2 单归 Leaf2。Host3 单归 Leaf3，从远端验证同一 ES 的双下一跳与批量撤销。</desc>
   <style>
     text { font: 20px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #17334e }
     .title { font-size: 34px; font-weight: bold; text-anchor: start }
@@ -14,15 +14,33 @@
     .box { fill: white; stroke: #bfd0df; stroke-width: 2 }
     .link { fill: none; stroke-width: 5 }
   </style>
-  <rect width="1600" height="1280" fill="#f4f8fc"/>
+  <rect width="2120" height="1280" fill="#f4f8fc"/>
   <text x="40" y="55" class="title">VXLAN EVPN Multihoming · 双活多归属</text>
   <text x="920" y="51" class="blue">━　iBGP 直连</text>
   <text x="1190" y="51" class="orange">━　双归 · All-Active</text>
   <text x="1450" y="51" class="green">━　单归接入</text>
 
-  <rect x="40" y="86" width="1520" height="120" rx="16" fill="#143858"/>
-  <text x="800" y="126" class="name white">SPINE　｜　AS 65000　｜　iBGP 路由反射器（RR）　｜　Router ID 10.0.1.2</text>
-  <path d="M65 147H1535" stroke="#486983"/>
+  <rect x="40" y="86" width="2040" height="120" rx="16" fill="#143858"/>
+  <text x="1060" y="126" class="name white">SPINE　｜　AS 65000　｜　iBGP 路由反射器（RR）　｜　Router ID 10.0.1.2</text>
+  <path d="M65 147H2055" stroke="#486983"/>
+  <text x="1840" y="184" class="ip white">eth3   10.0.3.2/30</text>
+  <path class="link" stroke="#2478c1" d="M1840 206V316"/>
+  <rect x="1648" y="224" width="384" height="74" rx="18" fill="#deedff"/>
+  <text x="1840" y="253" class="blue">iBGP · IPv4 Unicast + EVPN</text>
+  <text x="1840" y="282" class="note">↑ Type 2 / 3　↓ RR 反射 Type 1–4</text>
+  <rect x="1600" y="316" width="480" height="226" rx="14" class="box"/>
+  <text x="1840" y="350" class="ip blue">eth1   10.0.3.1/30</text>
+  <text x="1840" y="402" class="name">Leaf3 · AS 65000 · RR Client</text>
+  <text x="1840" y="436" class="ip">lo  3.3.3.3/32 · VTEP / Router ID</text>
+  <text x="1840" y="471">br0 · VLAN 10 ↔ vxlan10 · L2 VNI 10</text>
+  <text x="1840" y="523" class="green">eth2 · 单归，无本地 ES</text>
+  <path class="link" stroke="#0e9484" d="M1840 542V708"/>
+  <rect x="1720" y="601" width="240" height="48" rx="24" fill="#daf4ed"/>
+  <text x="1840" y="633" class="green">802.1Q · VLAN 10</text>
+  <rect x="1600" y="708" width="480" height="140" rx="14" class="box"/>
+  <text x="1840" y="741" class="green">eth1</text>
+  <text x="1840" y="781" class="name">Host3 · 远端测试主机</text>
+  <text x="1840" y="820" class="ip">eth1.10   192.168.1.3/24</text>
   <text x="410" y="184" class="ip white">eth1   10.0.1.2/30</text>
   <text x="1190" y="184" class="ip white">eth2   10.0.2.2/30</text>
   <path class="link" stroke="#2478c1" d="M410 206V316 M1190 206V316"/>
@@ -74,11 +92,21 @@
   <text x="1380" y="820" class="ip">eth1.10   192.168.1.2/24</text>
 
   <rect x="40" y="868" width="1520" height="86" rx="14" fill="#e4edf6"/>
-  <text x="800" y="901">eth0 管理 IP（本次部署，非业务地址）　｜　Spine 172.20.20.4/24　　Leaf1 172.20.20.3/24　　Leaf2 172.20.20.2/24</text>
-  <text x="800" y="934">Host1 172.20.20.6/24　　Host2 172.20.20.5/24</text>
+  <text x="800" y="901">eth0 管理 IP（部署示例，非业务地址）　｜　Spine 172.20.20.6/24　　Leaf1 172.20.20.3/24　　Leaf2 172.20.20.2/24</text>
+  <text x="800" y="934">Host1 172.20.20.5/24　　Host2 172.20.20.29/24</text>
+  <rect x="1600" y="868" width="480" height="86" rx="14" fill="#e4edf6"/>
+  <text x="1840" y="901">Leaf3 eth0　172.20.20.4/24</text>
+  <text x="1840" y="934">Host3 eth0　172.20.20.30/24</text>
+  <rect x="1600" y="974" width="480" height="280" rx="14" class="box"/>
+  <text x="1840" y="1011" class="name">Leaf3 · 远端 ES 验证</text>
+  <text x="1840" y="1057" class="blue">Aliasing · 仅保留 Leaf2 的 Type 2</text>
+  <text x="1840" y="1096">同一 ES → 1.1.1.1 + 2.2.2.2</text>
+  <text x="1840" y="1145" class="orange">Mass Withdrawal · Leaf1 eth2 断开</text>
+  <text x="1840" y="1186">Leaf1 撤销 per-ES，组内只剩 2.2.2.2</text>
+  <text x="1840" y="1226" class="note">恢复 eth2 后，检查组成员是否回到两个</text>
 
   <rect x="40" y="974" width="1520" height="280" rx="14" class="box"/>
-  <text x="800" y="1011" class="name">EVPN Route Type 1–5　｜　Leaf1 ⇄ Spine（RR）⇄ Leaf2</text>
+  <text x="800" y="1011" class="name">EVPN Route Type 1–5　｜　Leaf1、Leaf2、Leaf3 ⇄ Spine（RR）</text>
   <path d="M65 1028H1535 M65 1072H1535 M65 1116H1535 M65 1160H1535 M65 1204H1535" stroke="#dae5ee"/>
   <text x="135" y="1057" class="orange">Type 1</text>
   <text x="415" y="1057" class="orange">Ethernet A-D（EAD）</text>
@@ -88,7 +116,7 @@
   <text x="1030" y="1101">通告主机 MAC（可携带 IP）· Host1 使用非零 ESI，Host2 的 ESI 为零</text>
   <text x="135" y="1145" class="blue">Type 3</text>
   <text x="415" y="1145" class="blue">Inclusive Multicast（IMET）</text>
-  <text x="1030" y="1145">VNI 10 · 两台 VTEP 通过 IMET 建立广播、未知单播和组播（BUM）复制列表</text>
+  <text x="1030" y="1145">VNI 10 · 三台 VTEP 通过 IMET 建立广播、未知单播和组播（BUM）复制列表</text>
   <text x="135" y="1189" class="orange">Type 4</text>
   <text x="415" y="1189" class="orange">Ethernet Segment（ES）</text>
   <text x="1030" y="1189">发现同一 ES 的 Leaf，选举 DF，避免向 Host1 重复转发来自 VXLAN 的 BUM 流量</text>

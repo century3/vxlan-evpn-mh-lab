@@ -16,6 +16,13 @@ ip link set eth2 up
 ip link add link bond0 name bond0.10 type vlan id 10
 ip addr add 192.168.1.1/24 dev bond0.10
 ip link set bond0.10 up
+# A second MAC on the same ES, with an independent return route.
+ip link add probe type vrf table 111
+ip link set probe up
+ip link add link bond0.10 name test11 address 02:00:00:00:10:11 type macvlan mode bridge
+ip link set test11 master probe
+ip addr add 192.168.1.11/24 dev test11
+ip link set test11 up
 echo HOST1_DONE
 echo "bond slaves:"
 cat /sys/class/net/bond0/bonding/slaves 2>/dev/null || true
