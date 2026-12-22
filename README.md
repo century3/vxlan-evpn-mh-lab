@@ -4,7 +4,7 @@
 
 ## 七节点实验拓扑（含 Leaf3 和 Host3）
 
-[![七节点 EVPN 双活拓扑：Leaf1/2 双归 Host1，Leaf3 接入 Host3](https://raw.githubusercontent.com/century3/vxlan-evpn-mh-lab/main/topology.svg?v=7nodes)](topology.svg)
+[![七节点 EVPN 双活拓扑：Leaf1/2 双归 Host1，Leaf3 接入 Host3](topology-7nodes.png)](topology-7nodes.png)
 
 [打开 SVG 原图](topology.svg) · 图中最右侧是 Leaf3（3.3.3.3）和 Host3（192.168.1.3），用于验证 Aliasing 与 Mass Withdrawal。
 
